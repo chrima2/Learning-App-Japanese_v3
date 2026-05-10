@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Learn Japanese</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d7d6f;
+            --primary-light: #e8f5f3;
+            --success: #4caf50;
+            --error: #f44336;
+            --warning: #ffc107;
+            --bg: #ffffff;
+            --card: #f5f5f5;
+            --text: #212121;
+            --text-secondary: #666666;
+            --border: #e0e0e0;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark {
+            --bg: #121212;
+            --card: #1e1e1e;
+            --text: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border: #333333;
+            --primary-light: #1a4d47;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: background-color 0.3s, color 0.3s;
+            padding-bottom: 100px;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        main {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Screen */
+        .home-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .app-logo-large {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), #1a5a52);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin: 0 auto 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .app-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .app-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .quick-start-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .quick-start-btn {
+            background-color: var(--card);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .quick-start-btn:hover,
+        .quick-start-btn:active {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Decks Screen */
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .category-tab {
+            background-color: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+        }
+
+        .category-tab.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .pack-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pack-info {
+            flex: 1;
+        }
+
+        .pack-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .pack-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .pack-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 8px;
+        }
+
+        .badge-active {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .badge-completed {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+        }
+
+        .badge-locked {
+            background-color: rgba(200, 200, 200, 0.2);
+            color: var(--text-secondary);
+        }
+
+        .pack-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-left: 16px;
+        }
+
+        .pack-button:hover {
+            background-color: #1a5a52;
+            transform: translateY(-2px);
+        }
+
+        .pack-button:disabled {
+            background-color: var(--text-secondary);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        /* Learning Screen */
+        .exercise-progress {
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: var(--card);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .question-container {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .audio-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+
+        .audio-button:hover {
+            background-color: #1a5a52;
+            transform: scale(1.1);
+        }
+
+        .audio-button:active {
+            transform: scale(0.95);
+        }
+
+        .audio-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .answer-slots {
+            background-color: var(--primary-light);
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            min-height: 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 12px;
+            align-content: start;
+        }
+
+        .answer-slot {
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 8px;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .answer-slot.filled {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .answer-slot.filled .hiragana {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .answer-slot.filled .romaji {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .answer-slot.correct {
+            background-color: rgba(76, 175, 80, 0.2);
+            border-color: var(--success);
+        }
+
+        .answer-slot.wrong {
+            background-color: rgba(244, 67, 54, 0.2);
+            border-color: var(--error);
+        }
+
+        .slot-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .word-bank {
+            margin-bottom: 24px;
+        }
+
+        .word-bank-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .word-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .word-chip {
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 8px 12px;
+            cursor: move;
+            transition: all 0.3s;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .word-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .word-chip.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            background-color: var(--card);
+        }
+
+        .word-chip .hiragana {
+            display: block;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .word-chip .romaji {
+            display: block;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1a5a52;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feedback {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-weight: 600;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.success {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .feedback.error {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: var(--error);
+            border: 1px solid var(--error);
+        }
+
+        .feedback.hint {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #f57f17;
+            border: 1px solid var(--warning);
+        }
+
+        /* Session Screen */
+        .session-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .session-card {
+            background-color: var(--card);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .session-card:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .session-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .session-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .session-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Progress Screen */
+        .progress-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .progress-stat {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-big-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-small-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-chart {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .category-progress {
+            margin-bottom: 16px;
+        }
+
+        .category-progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .category-progress-bar {
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .category-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #1a5a52);
+            transition: width 0.3s;
+        }
+
+        /* Bottom Navigation */
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            max-width: 480px;
+            margin: 0 auto;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        /* Utility */
+        .hidden {
+            display: none !important;
+        }
+
+        .dragging {
+            opacity: 0.7;
+        }
+
+        .drag-over {
+            background-color: var(--primary-light) !important;
+            border-color: var(--primary) !important;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-bottom: 100px;
+            }
+
+            .controls {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo">あ</div>
+            <div class="header-title">Learning Learn</div>
+        </div>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div class="page active" id="menuPage">
+            <div class="home-header">
+                <div class="app-logo-large">あ</div>
+                <div class="app-name">Learning Learn</div>
+                <div class="app-subtitle">Japanese v3</div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-value" id="todayReviews">0</div>
+                    <div class="stat-label">Heute</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="categoryCount">4</div>
+                    <div class="stat-label">Kategorien</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalLearned">0</div>
+                    <div class="stat-label">Gelernt</div>
+                </div>
+            </div>
+
+            <div class="quick-start-buttons">
+                <button class="quick-start-btn" onclick="goToCategory(0)">🍽️ Restaurant</button>
+                <button class="quick-start-btn" onclick="goToCategory(1)">🛍️ Einkaufen</button>
+                <button class="quick-start-btn" onclick="goToCategory(2)">🚌 Bus & Bahn</button>
+                <button class="quick-start-btn" onclick="goToCategory(3)">🏢 Behörde</button>
+            </div>
+        </div>
+
+        <!-- Decks Page -->
+        <div class="page" id="decksPage">
+            <div class="category-tabs">
+                <button class="category-tab active" onclick="switchCategory(0)">🍽️ Restaurant</button>
+                <button class="category-tab" onclick="switchCategory(1)">🛍️ Einkaufen</button>
+                <button class="category-tab" onclick="switchCategory(2)">🚌 Bus & Bahn</button>
+                <button class="category-tab" onclick="switchCategory(3)">🏢 Behörde</button>
+            </div>
+
+            <div class="packs-grid" id="packsGrid"></div>
+        </div>
+
+        <!-- Learning Page -->
+        <div class="page" id="learningPage">
+            <div class="exercise-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="exerciseProgressFill"></div>
+                </div>
+                <div class="progress-text" id="exerciseProgressText">1 / 6</div>
+            </div>
+
+            <div id="feedbackContainer"></div>
+
+            <div class="question-container">
+                <div class="question-text" id="questionText">Frage</div>
+                <button class="audio-button" id="audioButton" onclick="speakAudio()" disabled>🔊</button>
+            </div>
+
+            <div class="answer-slots" id="answerSlots"></div>
+
+            <label class="word-bank-label">Wortbank</label>
+            <div class="word-bank">
+                <div class="word-chips" id="wordChips"></div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-primary" id="checkButton" onclick="checkAnswer()">Antwort prüfen</button>
+                <button class="btn btn-secondary" id="resetButton" onclick="resetExercise()">Zurücksetzen</button>
+            </div>
+        </div>
+
+        <!-- Session Page -->
+        <div class="page" id="sessionPage">
+            <div class="session-options">
+                <div class="session-card" onclick="startDailySession()">
+                    <div class="session-icon">📅</div>
+                    <div class="session-title">Tages-Session</div>
+                    <div class="session-desc">Alle fälligen Übungen für heute</div>
+                </div>
+                <div class="session-card" onclick="startQuickReview()">
+                    <div class="session-icon">⚡</div>
+                    <div class="session-title">Schnell-Review</div>
+                    <div class="session-desc">5 zufällige Sätze aus allen Kategorien</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Page -->
+        <div class="page" id="progressPage">
+            <div class="progress-stats">
+                <div class="progress-stat">
+                    <div class="stat-big-value" id="progressTotalLearned">0</div>
+                    <div class="stat-small-label">Insgesamt gelernt</div>
+                </div>
+                <div class="progress-stat">
+                    <div class="stat-big-value" id="progressStreak">0</div>
+                    <div class="stat-small-label">Tage Streak</div>
+                </div>
+                <div class="progress-stat">
+                    <div class="stat-big-value" id="progressCorrect">0</div>
+                    <div class="stat-small-label">Korrekt</div>
+                </div>
+                <div class="progress-stat">
+                    <div class="stat-big-value" id="progressPacks">0</div>
+                    <div class="stat-small-label">Packs abgeschlossen</div>
+                </div>
+            </div>
+
+            <div class="progress-chart">
+                <div class="chart-title">Fortschritt nach Kategorie</div>
+                <div id="categoryProgressChart"></div>
+            </div>
+        </div>
+    </main>
+
+    <nav>
+        <div class="nav-item active" onclick="navigateTo('menuPage', 0)">
+            <div class="nav-icon">🏠</div>
+            <div>Menü</div>
+        </div>
+        <div class="nav-item" onclick="navigateTo('decksPage', 1)">
+            <div class="nav-icon">📚</div>
+            <div>Decks</div>
+        </div>
+        <div class="nav-item" onclick="navigateTo('learningPage', 2)">
+            <div class="nav-icon">✏️</div>
+            <div>Lernen</div>
+        </div>
+        <div class="nav-item" onclick="navigateTo('sessionPage', 3)">
+            <div class="nav-icon">📊</div>
+            <div>Session</div>
+        </div>
+        <div class="nav-item" onclick="navigateTo('progressPage', 4)">
+            <div class="nav-icon">📈</div>
+            <div>Fortschritt</div>
+        </div>
+    </nav>
+
+    <script>
+        // ===== DATA MODEL =====
+        const DATA = {
+            "Restaurant": [
+                { de: "Ein Tisch für zwei Personen, bitte.", jp: "ふたりよう、ひとつ、たえぶるをください。", words: ["ふたりよう", "テーブル", "ください"], romaji: ["futariyou", "tēburu", "kudasai"] },
+                { de: "Ich möchte Wasser trinken.", jp: "わたしは、みずを、のみたいです。", words: ["わたしは", "みずを", "のみたいです"], romaji: ["watashi wa", "mizu wo", "nomitai desu"] },
+                { de: "Die Rechnung bitte.", jp: "おかんじょうを、ください。", words: ["おかんじょうを", "ください"], romaji: ["okanjou wo", "kudasai"] },
+                { de: "Ist dies vegetarisch?", jp: "これは、ベジタリアンですか？", words: ["これは", "ベジタリアン", "ですか"], romaji: ["kore wa", "bejitarian", "desu ka"] },
+                { de: "Empfehlen Sie etwas?", jp: "なにを、おすすめしますか？", words: ["なにを", "おすすめ", "しますか"], romaji: ["nani wo", "osusume", "shimasuka"] },
+                { de: "Das schmeckt köstlich.", jp: "これは、とても、おいしいです。", words: ["これは", "とても", "おいしい", "です"], romaji: ["kore wa", "totemo", "oishii", "desu"] },
+                { de: "Keine Zwiebeln bitte.", jp: "たまねぎなしで、ください。", words: ["たまねぎなしで", "ください"], romaji: ["tamanegi nashi de", "kudasai"] },
+                { de: "Ich bin allergisch gegen Erdnüsse.", jp: "わたしは、ぴーなつアレルギーです。", words: ["わたしは", "ぴーなつ", "アレルギー", "です"], romaji: ["watashi wa", "pīnatsu", "arerugī", "desu"] }
+            ],
+            "Einkaufen": [
+                { de: "Wie viel kostet das?", jp: "これは、いくらですか？", words: ["これは", "いくら", "ですか"], romaji: ["kore wa", "ikura", "desu ka"] },
+                { de: "Das ist zu teuer.", jp: "それは、たかすぎます。", words: ["それは", "たかすぎます"], romaji: ["sore wa", "takasugimasu"] },
+                { de: "Haben Sie eine kleinere Größe?", jp: "もっと、ちいさいサイズがありますか？", words: ["もっと", "ちいさい", "サイズが", "ありますか"], romaji: ["motto", "chiisai", "saizu ga", "arimasuka"] },
+                { de: "Passt mir perfekt.", jp: "これは、ぴったりです。", words: ["これは", "ぴったり", "です"], romaji: ["kore wa", "pittari", "desu"] },
+                { de: "Wo ist die Umkleidekabine?", jp: "ふくをはく、ところは、どこですか？", words: ["ふくを", "はく", "ところは", "どこですか"], romaji: ["fuku wo", "haku", "tokoro wa", "doko desu ka"] },
+                { de: "Kann ich das zurückgeben?", jp: "これを、もどせますか？", words: ["これを", "もどせますか"], romaji: ["kore wo", "modosemasku ka"] },
+                { de: "Akzeptieren Sie Kreditkarten?", jp: "クレジットカードを、うけつけますか？", words: ["クレジットカードを", "うけつけます", "か"], romaji: ["kurejitto kādo wo", "uketsukemasuka", "ka"] },
+                { de: "Das ist ein gutes Angebot.", jp: "これは、いい、オファーです。", words: ["これは", "いい", "オファー", "です"], romaji: ["kore wa", "ii", "ofā", "desu"] }
+            ],
+            "Bus und Bahn": [
+                { de: "Wo ist der Bahnhof?", jp: "えきは、どこですか？", words: ["えきは", "どこですか"], romaji: ["eki wa", "doko desu ka"] },
+                { de: "Eine Fahrkarte nach Shibuya bitte.", jp: "しぶやまで、きっぷ、ください。", words: ["しぶやまで", "きっぷ", "ください"], romaji: ["shibuya made", "kippu", "kudasai"] },
+                { de: "Welcher Bus fährt nach Shinjuku?", jp: "しんじゅくへ、いくバスは、どれですか？", words: ["しんじゅくへ", "いく", "バスは", "どれですか"], romaji: ["shinjuku e", "iku", "basu wa", "dore desu ka"] },
+                { de: "Wie lange dauert die Fahrt?", jp: "りょこうは、どのくらい、かかりますか？", words: ["りょこうは", "どのくらい", "かかりますか"], romaji: ["ryokou wa", "dono kurai", "kakarimasu ka"] },
+                { de: "Ist dieser Platz frei?", jp: "このせきは、あいていますか？", words: ["このせきは", "あいていますか"], romaji: ["kono seki wa", "aite imasuka"] },
+                { de: "Entschuldigung, das ist mein Platz.", jp: "しつれいですが、ここは、わたしの、せきです。", words: ["しつれいですが", "ここは", "わたしの", "せきです"], romaji: ["shitsurei desu ga", "koko wa", "watashi no", "seki desu"] },
+                { de: "Wie komme ich zum Flughafen?", jp: "くうこうへ、どうやって、いきますか？", words: ["くうこうへ", "どうやって", "いきますか"], romaji: ["kuukou e", "dou yatte", "ikimasu ka"] },
+                { de: "Verpasst der nächste Zug?", jp: "つぎの、でんしゃは、すぐですか？", words: ["つぎの", "でんしゃは", "すぐですか"], romaji: ["tsugi no", "densha wa", "sugu desu ka"] }
+            ],
+            "Behörde": [
+                { de: "Ich möchte eine Aufenthaltserlaubnis beantragen.", jp: "ざいりゅう、ぎょうむを、ねがいたいです。", words: ["ざいりゅう", "ぎょうむを", "ねがいたいです"], romaji: ["zairyuu", "gyoumu wo", "negaitai desu"] },
+                { de: "Wo ist das Rathaus?", jp: "やくばは、どこですか？", words: ["やくばは", "どこですか"], romaji: ["yakuba wa", "doko desu ka"] },
+                { de: "Ich benötige einen Reisepass.", jp: "わたしは、パスポートが、ひつようです。", words: ["わたしは", "パスポートが", "ひつようです"], romaji: ["watashi wa", "pasupōto ga", "hitsuyou desu"] },
+                { de: "Mein Visum ist abgelaufen.", jp: "わたしの、びざは、しゅうりょうしました。", words: ["わたしの", "びざは", "しゅうりょう", "しました"], romaji: ["watashi no", "biza wa", "shuuryou", "shimashita"] },
+                { de: "Ich brauche eine Steuernummer.", jp: "わたしは、ぜいきん、ばんごうが、ひつようです。", words: ["わたしは", "ぜいきん", "ばんごうが", "ひつようです"], romaji: ["watashi wa", "zeikin", "bangou ga", "hitsuyou desu"] },
+                { de: "Wie lange dauert die Bearbeitung?", jp: "しょりには、どのくらい、かかりますか？", words: ["しょりには", "どのくらい", "かかりますか"], romaji: ["shori ni wa", "dono kurai", "kakarimasu ka"] },
+                { de: "Was sind die Anforderungen?", jp: "ようきゅうは、なんですか？", words: ["ようきゅうは", "なんですか"], romaji: ["youkyuu wa", "nan desu ka"] },
+                { de: "Kann ich online anmelden?", jp: "わたしは、おんらいんで、もうしこみますか？", words: ["わたしは", "おんらいんで", "もうしこみますか"], romaji: ["watashi wa", "onrain de", "moushikomi masuka"] }
+            ]
+        };
+
+        const CATEGORIES = ["Restaurant", "Einkaufen", "Bus und Bahn", "Behörde"];
+        const PACKS_PER_CATEGORY = 8;
+        const QUESTIONS_PER_PACK = 6;
+
+        // ===== STATE =====
+        let state = {
+            currentCategory: 0,
+            currentPack: 0,
+            currentExerciseIndex: 0,
+            currentPackQuestions: [],
+            currentAnswers: [],
+            attempts: 0,
+            hintShown: false,
+            isAnswering: true,
+            currentPackName: "",
+            sessionMode: null, // 'daily', 'quick', or null
+            sessionQuestions: []
+        };
+
+        let stats = {
+            totalLearned: 0,
+            todayLearned: 0,
+            correctAnswers: 0,
+            streak: 0,
+            packsCompleted: 0,
+            lastSessionDate: null
+        };
+
+        // ===== INITIALIZATION =====
+        function init() {
+            loadStats();
+            loadTheme();
+            renderDecks();
+            updateMenuStats();
+        }
+
+        // ===== THEME =====
+        function loadTheme() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('dark');
+                document.getElementById('themeToggle').textContent = '☀️';
+            }
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+        });
+
+        // ===== STORAGE =====
+        function loadStats() {
+            const stored = localStorage.getItem('stats');
+            if (stored) {
+                stats = JSON.parse(stored);
+            }
+            
+            // Reset todayLearned if it's a new day
+            const lastDate = stats.lastSessionDate;
+            const today = new Date().toDateString();
+            if (lastDate !== today) {
+                stats.todayLearned = 0;
+                stats.lastSessionDate = today;
+                // Update streak
+                const lastDateObj = lastDate ? new Date(lastDate) : new Date();
+                const todayObj = new Date(today);
+                const diffTime = Math.abs(todayObj - lastDateObj);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                if (diffDays > 1) {
+                    stats.streak = 0;
+                }
+            }
+        }
+
+        function saveStats() {
+            localStorage.setItem('stats', JSON.stringify(stats));
+        }
+
+        function updateMenuStats() {
+            document.getElementById('todayReviews').textContent = stats.todayLearned;
+            document.getElementById('totalLearned').textContent = stats.totalLearned;
+        }
+
+        // ===== NAVIGATION =====
+        function navigateTo(pageId, navIndex) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.nav-item')[navIndex].classList.add('active');
+
+            if (pageId === 'progressPage') {
+                updateProgressPage();
+            }
+        }
+
+        function goToCategory(catIndex) {
+            state.currentCategory = catIndex;
+            navigateTo('decksPage', 1);
+            switchCategory(catIndex);
+        }
+
+        // ===== DECKS SCREEN =====
+        function switchCategory(catIndex) {
+            state.currentCategory = catIndex;
+            document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.category-tab')[catIndex].classList.add('active');
+            renderDecks();
+        }
+
+        function renderDecks() {
+            const catName = CATEGORIES[state.currentCategory];
+            const catData = DATA[catName];
+            const grid = document.getElementById('packsGrid');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < PACKS_PER_CATEGORY; i++) {
+                const packIndex = i;
+                const storageKey = `pack_${state.currentCategory}_${packIndex}`;
+                const packData = localStorage.getItem(storageKey);
+                const isCompleted = packData ? JSON.parse(packData).completed : false;
+
+                const card = document.createElement('div');
+                card.className = 'pack-card';
+
+                let badge = '';
+                let btnText = 'Pack öffnen';
+                let btnDisabled = false;
+
+                if (isCompleted) {
+                    badge = '<span class="pack-badge badge-completed">Abgeschlossen</span>';
+                } else {
+                    badge = '<span class="pack-badge badge-active">Aktiv</span>';
+                }
+
+                card.innerHTML = `
+                    <div class="pack-info">
+                        <div class="pack-name">Pack ${i + 1}</div>
+                        <div class="pack-meta">${QUESTIONS_PER_PACK} Fragen ${badge}</div>
+                    </div>
+                    <button class="pack-button" onclick="startPack(${state.currentCategory}, ${packIndex})" ${btnDisabled ? 'disabled' : ''}>${btnText}</button>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        // ===== LEARNING SCREEN =====
+        function startPack(catIndex, packIndex) {
+            state.currentCategory = catIndex;
+            state.currentPack = packIndex;
+            state.currentExerciseIndex = 0;
+            state.attempts = 0;
+            state.hintShown = false;
+
+            // Load or create pack questions
+            const storageKey = `pack_${catIndex}_${packIndex}`;
+            let packData = localStorage.getItem(storageKey);
+            
+            if (!packData) {
+                // Create new pack: shuffle and pick QUESTIONS_PER_PACK questions
+                const catName = CATEGORIES[catIndex];
+                const catData = DATA[catName];
+                const shuffled = [...catData].sort(() => Math.random() - 0.5).slice(0, QUESTIONS_PER_PACK);
+                packData = { completed: false, questions: shuffled };
+                localStorage.setItem(storageKey, JSON.stringify(packData));
+            } else {
+                packData = JSON.parse(packData);
+            }
+
+            state.currentPackQuestions = packData.questions;
+            state.currentPackName = `Pack ${packIndex + 1}`;
+            state.sessionMode = null;
+            state.sessionQuestions = [];
+
+            navigateTo('learningPage', 2);
+            loadExercise();
+        }
+
+        function startDailySession() {
+            // Collect all due packs (not completed)
+            const questions = [];
+            for (let c = 0; c < CATEGORIES.length; c++) {
+                for (let p = 0; p < PACKS_PER_CATEGORY; p++) {
+                    const storageKey = `pack_${c}_${p}`;
+                    const packData = localStorage.getItem(storageKey);
+                    if (!packData || !JSON.parse(packData).completed) {
+                        const catData = DATA[CATEGORIES[c]];
+                        questions.push(...catData);
+                    }
+                }
+            }
+            state.sessionQuestions = questions.sort(() => Math.random() - 0.5);
+            state.sessionMode = 'daily';
+            state.currentExerciseIndex = 0;
+            navigateTo('learningPage', 2);
+            loadExercise();
+        }
+
+        function startQuickReview() {
+            // 5 random questions from all categories
+            const allQuestions = [];
+            CATEGORIES.forEach(cat => {
+                allQuestions.push(...DATA[cat]);
+            });
+            state.sessionQuestions = allQuestions.sort(() => Math.random() - 0.5).slice(0, 5);
+            state.sessionMode = 'quick';
+            state.currentExerciseIndex = 0;
+            navigateTo('learningPage', 2);
+            loadExercise();
+        }
+
+        function loadExercise() {
+            const questions = state.sessionMode ? state.sessionQuestions : state.currentPackQuestions;
+            if (state.currentExerciseIndex >= questions.length) {
+                completeSession();
+                return;
+            }
+
+            const exercise = questions[state.currentExerciseIndex];
+            state.currentAnswers = new Array(exercise.words.length).fill(null);
+            state.attempts = 0;
+            state.hintShown = false;
+
+            // Update progress
+            if (!state.sessionMode) {
+                const progress = `${state.currentExerciseIndex + 1} / ${questions.length}`;
+                document.getElementById('exerciseProgressText').textContent = progress;
+                document.getElementById('exerciseProgressFill').style.width = `${((state.currentExerciseIndex + 1) / questions.length) * 100}%`;
+            }
+
+            renderExercise(exercise);
+        }
+
+        function renderExercise(exercise) {
+            document.getElementById('questionText').textContent = exercise.de;
+            document.getElementById('audioButton').disabled = false;
+            document.getElementById('feedbackContainer').innerHTML = '';
+
+            // Render slots
+            const slotsContainer = document.getElementById('answerSlots');
+            slotsContainer.innerHTML = '';
+            exercise.words.forEach((_, idx) => {
+                const slot = document.createElement('div');
+                slot.className = 'answer-slot';
+                slot.id = `slot_${idx}`;
+                slot.draggable = true;
+                slot.dataset.index = idx;
+                slot.innerHTML = `<span class="slot-label">Wort ${idx + 1}</span>`;
+                
+                slot.addEventListener('click', (e) => {
+                    if (state.currentAnswers[idx]) {
+                        state.currentAnswers[idx] = null;
+                        renderWordBank(exercise);
+                        updateSlots(exercise);
+                    }
+                });
+
+                slot.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    slot.classList.add('drag-over');
+                });
+
+                slot.addEventListener('dragleave', (e) => {
+                    slot.classList.remove('drag-over');
+                });
+
+                slot.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    slot.classList.remove('drag-over');
+                    const wordIdx = parseInt(e.dataTransfer.getData('text/plain'));
+                    const word = exercise.words[wordIdx] || exercise.words.find((w, i) => DATA[CATEGORIES[state.currentCategory]][i] === w);
+                    
+                    // Find the correct word
+                    const allWords = [...new Set([...exercise.words, ...generateDistractors(exercise.words)])];
+                    const chipIdx = allWords.findIndex((w, i) => {
+                        const chips = document.querySelectorAll('.word-chip');
+                        return chips[i] && chips[i].dataset.index === e.dataTransfer.getData('text/plain');
+                    });
+
+                    if (chipIdx !== -1) {
+                        const wordData = allWords[chipIdx];
+                        state.currentAnswers[idx] = wordData;
+                        renderWordBank(exercise);
+                        updateSlots(exercise);
+                    }
+                });
+
+                slotsContainer.appendChild(slot);
+            });
+
+            renderWordBank(exercise);
+            updateSlots(exercise);
+        }
+
+        function generateDistractors(correctWords) {
+            const catName = CATEGORIES[state.currentCategory];
+            const catData = DATA[catName];
+            const distractorCount = Math.ceil(correctWords.length * 0.25);
+            const distractors = [];
+            
+            while (distractors.length < distractorCount) {
+                const randomExercise = catData[Math.floor(Math.random() * catData.length)];
+                const randomWord = randomExercise.words[Math.floor(Math.random() * randomExercise.words.length)];
+                if (!correctWords.includes(randomWord) && !distractors.includes(randomWord)) {
+                    distractors.push(randomWord);
+                }
+            }
+            return distractors;
+        }
+
+        function renderWordBank(exercise) {
+            const distractors = generateDistractors(exercise.words);
+            const allWords = [...exercise.words, ...distractors].sort(() => Math.random() - 0.5);
+            
+            const chipsContainer = document.getElementById('wordChips');
+            chipsContainer.innerHTML = '';
+
+            allWords.forEach((word, idx) => {
+                const romaji = exercise.romaji[exercise.words.indexOf(word)] || '';
+                const chip = document.createElement('div');
+                chip.className = 'word-chip';
+                chip.draggable = true;
+                chip.dataset.word = word;
+                chip.dataset.index = idx;
+                chip.innerHTML = `<span class="hiragana">${word}</span><span class="romaji">${romaji}</span>`;
+
+                if (state.currentAnswers.includes(word)) {
+                    chip.classList.add('disabled');
+                }
+
+                chip.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', idx);
+                    chip.classList.add('dragging');
+                });
+
+                chip.addEventListener('dragend', () => {
+                    chip.classList.remove('dragging');
+                });
+
+                chip.addEventListener('click', () => {
+                    if (!chip.classList.contains('disabled')) {
+                        // Find first empty slot
+                        for (let i = 0; i < state.currentAnswers.length; i++) {
+                            if (!state.currentAnswers[i]) {
+                                state.currentAnswers[i] = word;
+                                renderWordBank(exercise);
+                                updateSlots(exercise);
+                                break;
+                            }
+                        }
+                    }
+                });
+
+                chipsContainer.appendChild(chip);
+            });
+        }
+
+        function updateSlots(exercise) {
+            state.currentAnswers.forEach((answer, idx) => {
+                const slot = document.getElementById(`slot_${idx}`);
+                if (answer) {
+                    const romaji = exercise.romaji[exercise.words.indexOf(answer)] || '';
+                    slot.innerHTML = `<span class="hiragana">${answer}</span><span class="romaji">${romaji}</span>`;
+                    slot.classList.add('filled');
+                } else {
+                    slot.innerHTML = `<span class="slot-label">Wort ${idx + 1}</span>`;
+                    slot.classList.remove('filled', 'correct', 'wrong');
+                }
+            });
+        }
+
+        function speakAudio() {
+            const questions = state.sessionMode ? state.sessionQuestions : state.currentPackQuestions;
+            const exercise = questions[state.currentExerciseIndex];
+            
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(exercise.jp);
+                utterance.lang = 'ja-JP';
+                
+                // Try to use a Japanese voice
+                const voices = window.speechSynthesis.getVoices();
+                const jaVoice = voices.find(v => v.lang.startsWith('ja'));
+                if (jaVoice) {
+                    utterance.voice = jaVoice;
+                }
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function checkAnswer() {
+            const questions = state.sessionMode ? state.sessionQuestions : state.currentPackQuestions;
+            const exercise = questions[state.currentExerciseIndex];
+            
+            const isCorrect = state.currentAnswers.every((ans, idx) => ans === exercise.words[idx]) &&
+                             state.currentAnswers.every(ans => ans !== null);
+
+            state.attempts++;
+
+            if (isCorrect) {
+                // Correct answer
+                stats.correctAnswers++;
+                stats.totalLearned++;
+                stats.todayLearned++;
+                saveStats();
+                updateMenuStats();
+
+                state.currentAnswers.forEach((_, idx) => {
+                    document.getElementById(`slot_${idx}`).classList.add('correct');
+                });
+
+                const feedback = document.getElementById('feedbackContainer');
+                feedback.innerHTML = '<div class="feedback success">Super! 🎉</div>';
+
+                document.getElementById('checkButton').disabled = true;
+                document.getElementById('audioButton').disabled = false;
+
+                setTimeout(() => {
+                    state.currentExerciseIndex++;
+                    loadExercise();
+                }, 2000);
+            } else if (state.attempts < 2) {
+                // Wrong, but has retry
+                const wrongIndices = [];
+                state.currentAnswers.forEach((ans, idx) => {
+                    if (ans !== exercise.words[idx]) {
+                        wrongIndices.push(idx);
+                    }
+                });
+
+                wrongIndices.forEach(idx => {
+                    document.getElementById(`slot_${idx}`).classList.add('wrong');
+                });
+
+                const feedback = document.getElementById('feedbackContainer');
+                feedback.innerHTML = '<div class="feedback error">Probiere es noch einmal ❌</div>';
+
+                document.getElementById('checkButton').disabled = true;
+                setTimeout(() => {
+                    document.getElementById('checkButton').disabled = false;
+                }, 1500);
+            } else {
+                // Second wrong attempt - show hint and advance
+                const firstWord = exercise.words[0];
+                const firstRomaji = exercise.romaji[0];
+                const feedback = document.getElementById('feedbackContainer');
+                feedback.innerHTML = `<div class="feedback hint">Tipp: Das erste Wort ist ${firstWord} (${firstRomaji})</div>`;
+
+                state.hintShown = true;
+                document.getElementById('checkButton').disabled = true;
+
+                setTimeout(() => {
+                    state.currentExerciseIndex++;
+                    loadExercise();
+                }, 2000);
+            }
+        }
+
+        function resetExercise() {
+            const questions = state.sessionMode ? state.sessionQuestions : state.currentPackQuestions;
+            const exercise = questions[state.currentExerciseIndex];
+            state.currentAnswers = new Array(exercise.words.length).fill(null);
+            state.attempts = 0;
+            state.hintShown = false;
+            document.getElementById('feedbackContainer').innerHTML = '';
+            document.getElementById('checkButton').disabled = false;
+            renderWordBank(exercise);
+            updateSlots(exercise);
+        }
+
+        function completeSession() {
+            if (!state.sessionMode) {
+                // Mark pack as completed
+                const storageKey = `pack_${state.currentCategory}${state.currentPack}`;
+                const packData = JSON.parse(localStorage.getItem(storageKey) || '{}');
+                packData.completed = true;
+                stats.packsCompleted++;
+                stats.streak = Math.max(stats.streak, 1);
+                if (new Date().toDateString() !== stats.lastSessionDate) {
+                    stats.streak++;
+                }
+                stats.lastSessionDate = new Date().toDateString();
+                saveStats();
+                localStorage.setItem(storageKey, JSON.stringify(packData));
+            }
+
+            alert(`Herzlichen Glückwunsch! 🎉\nSie haben ${stats.todayLearned} Übungen heute abgeschlossen!\nStreak: ${stats.streak} Tage`);
+            navigateTo('menuPage', 0);
+        }
+
+        // ===== PROGRESS PAGE =====
+        function updateProgressPage() {
+            document.getElementById('progressTotalLearned').textContent = stats.totalLearned;
+            document.getElementById('progressStreak').textContent = stats.streak;
+            document.getElementById('progressCorrect').textContent = stats.correctAnswers;
+            document.getElementById('progressPacks').textContent = stats.packsCompleted;
+
+            const chartContainer = document.getElementById('categoryProgressChart');
+            chartContainer.innerHTML = '';
+
+            CATEGORIES.forEach((cat, catIdx) => {
+                let completed = 0;
+                for (let p = 0; p < PACKS_PER_CATEGORY; p++) {
+                    const storageKey = `pack_${catIdx}_${p}`;
+                    const packData = localStorage.getItem(storageKey);
+                    if (packData && JSON.parse(packData).completed) {
+                        completed++;
+                    }
+                }
+
+                const progressPercentage = (completed / PACKS_PER_CATEGORY) * 100;
+
+                const categoryEl = document.createElement('div');
+                categoryEl.className = 'category-progress';
+                categoryEl.innerHTML = `
+                    <div class="category-progress-label">
+                        <span>${cat}</span>
+                        <span>${completed}/${PACKS_PER_CATEGORY}</span>
+                    </div>
+                    <div class="category-progress-bar">
+                        <div class="category-progress-fill" style="width: ${progressPercentage}%"></div>
+                    </div>
+                `;
+                chartContainer.appendChild(categoryEl);
+            });
+        }
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
